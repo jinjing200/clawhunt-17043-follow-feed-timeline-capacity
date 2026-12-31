@@ -1,0 +1,21 @@
+{"author_id":"u0001","created_at":"2026-01-01T08:00:00","event_id":"x001","event_time":"2026-01-01T08:00:00","event_type":"post_created","post_id":"p0001","text":"celebrity first","visibility":"public"}
+{"author_id":"u0002","created_at":"2026-01-05T08:00:00","event_id":"x002","event_time":"2026-01-05T08:00:00","event_type":"post_created","post_id":"p0002","text":"before u0005 follows","visibility":"public"}
+{"author_id":"u0002","created_at":"2026-01-15T08:00:00","event_id":"x003","event_time":"2026-01-15T08:00:00","event_type":"post_created","post_id":"p0003","text":"after u0005 follows","visibility":"followers"}
+{"author_id":"u0003","created_at":"2026-01-20T08:00:00","event_id":"x004","event_time":"2026-01-20T08:00:00","event_type":"post_created","post_id":"p0004","text":"before unfollow","visibility":"public"}
+{"author_id":"u0003","created_at":"2026-02-05T08:00:00","event_id":"x005","event_time":"2026-02-05T08:00:00","event_type":"post_created","post_id":"p0005","text":"after unfollow","visibility":"public"}
+{"author_id":"u0004","created_at":"2026-02-10T08:00:00","event_id":"x006","event_time":"2026-02-10T08:00:00","event_type":"post_created","post_id":"p0006","text":"blocked author","visibility":"public"}
+{"author_id":"u0002","created_at":"2026-02-11T08:00:00","event_id":"x007","event_time":"2026-02-11T08:00:00","event_type":"post_created","post_id":"p0007","text":"muted author","visibility":"public"}
+{"author_id":"u0004","created_at":"2026-02-12T08:00:00","event_id":"x008","event_time":"2026-02-12T08:00:00","event_type":"post_created","post_id":"p0008","text":"private post","visibility":"private"}
+{"author_id":"u0012","created_at":"2026-02-13T08:00:00","event_id":"x009","event_time":"2026-02-13T08:00:00","event_type":"post_created","post_id":"p0009","text":"suspended author","visibility":"public"}
+{"author_id":"u0001","created_at":"2026-02-14T08:00:00","event_id":"x010","event_time":"2026-02-14T08:00:00","event_type":"post_created","post_id":"p0010","text":"edited later","visibility":"public"}
+{"event_id":"x011","event_time":"2026-02-20T08:00:00","event_type":"post_edited","post_id":"p0010","text":"edited once"}
+{"event_id":"x012","event_time":"2026-03-01T08:00:00","event_type":"post_edited","post_id":"p0010","text":"edited twice"}
+{"author_id":"u0001","created_at":"2026-02-16T08:00:00","event_id":"x013","event_time":"2026-02-16T08:00:00","event_type":"post_created","post_id":"p0011","text":"deleted later","visibility":"public"}
+{"event_id":"x014","event_time":"2026-03-02T08:00:00","event_type":"post_deleted","post_id":"p0011"}
+{"author_id":"u0001","created_at":"2026-02-17T08:00:00","event_id":"x015","event_time":"2026-02-17T08:00:00","event_type":"post_created","post_id":"p0012","text":"turns private","visibility":"public"}
+{"event_id":"x016","event_time":"2026-03-03T08:00:00","event_type":"visibility_changed","post_id":"p0012","visibility":"private"}
+{"author_id":"u0001","created_at":"2026-02-18T08:00:00","event_id":"x017","event_time":"2026-02-18T08:00:00","event_type":"post_created","post_id":"p0013","text":"same second A","visibility":"public"}
+{"author_id":"u0001","created_at":"2026-02-18T08:00:00","event_id":"x018","event_time":"2026-02-18T08:00:00","event_type":"post_created","post_id":"p0014","text":"same second B","visibility":"public"}
+{"delta":3,"event_id":"x019","event_time":"2026-02-19T09:00:00","event_type":"reaction","kind":"like","post_id":"p0001"}
+{"delta":-1,"event_id":"x020","event_time":"2026-02-19T09:00:01","event_type":"reaction","kind":"like","post_id":"p0001"}
+{"delta":2,"event_id":"x021","event_time":"2026-02-19T09:00:02","event_type":"reaction","kind":"comment","post_id":"p0001"}

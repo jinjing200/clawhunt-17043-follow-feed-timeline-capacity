@@ -1,0 +1,10 @@
+{
+  "limits": {
+    "bytes_written": 400000,
+    "entries_scanned": 4000,
+    "page_reads": 1200,
+    "peak_rss_bytes": 134217728,
+    "wall_clock_seconds": 5
+  },
+  "version": 1
+}

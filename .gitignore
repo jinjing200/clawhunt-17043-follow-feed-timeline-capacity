@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+checks/out/
+checks/runs/*/out_*/
+checks/trial_app/

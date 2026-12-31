@@ -1,0 +1,8 @@
+{
+  "celebrity_follower_threshold": 50,
+  "default_limit": 20,
+  "max_limit": 100,
+  "page_size_entries": 32,
+  "segment_max_entries": 128,
+  "version": 1
+}

@@ -1,0 +1,340 @@
+{
+ "equivalent": {
+  "still_passing": 2,
+  "total": 2
+ },
+ "mode": "mutants",
+ "ok": true,
+ "rows": [
+  {
+   "checks_failed": 6,
+   "checks_passed": 74,
+   "description": "状态快照边界：t == cutoff（次日 00:00:00）的反应被算进 as_of 当天的结果",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-edge-docs",
+    "C-q01",
+    "C-q04",
+    "C-q14",
+    "C-q15",
+    "I-probe-docs"
+   ],
+   "file": "engine.py",
+   "id": "MUT-01",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 12,
+   "checks_passed": 68,
+   "description": "反应计数不夹到 0：净值为负的 like/comment/repost 原样输出",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-edge-docs",
+    "B-dev-docs",
+    "B-hidden-docs",
+    "C-q01",
+    "C-q04",
+    "C-q06",
+    "C-q14",
+    "C-q15"
+   ],
+   "file": "engine.py",
+   "id": "MUT-02",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 15,
+   "checks_passed": 65,
+   "description": "归并堆的方向反了：每页给出最旧而不是最新的条目",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-edge-docs",
+    "B-dev-docs",
+    "B-hidden-docs",
+    "C-q01",
+    "C-q02",
+    "C-q03",
+    "C-q06",
+    "C-q07"
+   ],
+   "file": "engine.py",
+   "id": "MUT-03",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 20,
+   "checks_passed": 60,
+   "description": "推拉混合失效：大 V 也做同步写扩散，写入字节数爆预算",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-edge-docs",
+    "B-dev-docs",
+    "B-hidden-docs",
+    "C-q01",
+    "C-q02",
+    "C-q03",
+    "C-q04",
+    "C-q06"
+   ],
+   "file": "engine.py",
+   "id": "MUT-04",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 4,
+   "checks_passed": 76,
+   "description": "推模式下忽略屏蔽与静音关系",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-dev-docs",
+    "B-hidden-docs",
+    "C-hidden-cursors",
+    "G-resume-oracle"
+   ],
+   "file": "engine.py",
+   "id": "MUT-05",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 5,
+   "checks_passed": 75,
+   "description": "关注窗口忽略取关时间：取关之后发的帖仍可见",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-dev-docs",
+    "B-hidden-docs",
+    "C-hidden-chains",
+    "C-hidden-cursors",
+    "G-resume-oracle"
+   ],
+   "file": "engine.py",
+   "id": "MUT-06",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 0,
+   "checks_passed": 80,
+   "description": "等价变异：服务阶段的 created_at>=cutoff 守卫删松一格——切片时 hi=bisect_left(cutoff) 已经把 cutoff 之上的条目挡在外面，产物不变",
+   "expected": "pass",
+   "failed_check_ids": [],
+   "file": "engine.py",
+   "id": "EQ-02",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 13,
+   "checks_passed": 67,
+   "description": "visibility=private 的帖子在时间线里泄漏",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-edge-docs",
+    "B-dev-docs",
+    "B-hidden-docs",
+    "C-q01",
+    "C-q03",
+    "C-q06",
+    "C-q14",
+    "C-hidden-chains"
+   ],
+   "file": "engine.py",
+   "id": "MUT-08",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 5,
+   "checks_passed": 75,
+   "description": "服务阶段不再校验关注窗口：取关/关注前的帖子混进时间线",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-dev-docs",
+    "B-hidden-docs",
+    "C-hidden-chains",
+    "C-hidden-cursors",
+    "G-resume-oracle"
+   ],
+   "file": "engine.py",
+   "id": "MUT-09",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 11,
+   "checks_passed": 69,
+   "description": "游标边界闭区间：翻页第一行重复上一页最后一行",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-edge-docs",
+    "B-dev-docs",
+    "B-hidden-docs",
+    "C-q03",
+    "C-q09",
+    "C-hidden-chains",
+    "C-hidden-cursors",
+    "E-hidden-served"
+   ],
+   "file": "engine.py",
+   "id": "MUT-10",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 5,
+   "checks_passed": 75,
+   "description": "停用账号（suspended）的文章仍然被发放",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-hidden-docs",
+    "C-hidden-chains",
+    "C-hidden-cursors",
+    "E-hidden-served",
+    "G-resume-oracle"
+   ],
+   "file": "engine.py",
+   "id": "MUT-11",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 4,
+   "checks_passed": 76,
+   "description": "最后一页仍给出 next_cursor（多给一个游标）",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-hidden-docs",
+    "C-hidden-cursors",
+    "G-resume-oracle",
+    "I-probe-docs"
+   ],
+   "file": "engine.py",
+   "id": "MUT-12",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 15,
+   "checks_passed": 65,
+   "description": "分段向后读时没有倒序：同段内条目顺序变成旧→新",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-edge-docs",
+    "B-dev-docs",
+    "B-hidden-docs",
+    "C-q01",
+    "C-q02",
+    "C-q03",
+    "C-q04",
+    "C-q06"
+   ],
+   "file": "engine.py",
+   "id": "MUT-13",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 5,
+   "checks_passed": 75,
+   "description": "不再按 spec.max_limit 截断 limit（limit=500 的请求多返回条目）",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-hidden-docs",
+    "C-hidden-chains",
+    "C-hidden-cursors",
+    "E-hidden-served",
+    "G-resume-oracle"
+   ],
+   "file": "engine.py",
+   "id": "MUT-14",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 7,
+   "checks_passed": 73,
+   "description": "重复 event_id 不再被拒，改为重复应用（编辑/反应算两遍）",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-edge-docs",
+    "C-q06",
+    "B-edge-rejects",
+    "B-dev-rejects",
+    "B-hidden-rejects",
+    "I-probe-docs",
+    "I-probe-rejects"
+   ],
+   "file": "spec.py",
+   "id": "MUT-15",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 5,
+   "checks_passed": 75,
+   "description": "重复 post_id 不再被拒，后到的 post_created 覆盖先到的正文",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-edge-docs",
+    "C-q06",
+    "B-edge-rejects",
+    "I-probe-docs",
+    "I-probe-rejects"
+   ],
+   "file": "spec.py",
+   "id": "MUT-16",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 2,
+   "checks_passed": 78,
+   "description": "未知 reaction kind 不再进 rejects",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-dev-rejects",
+    "B-hidden-rejects"
+   ],
+   "file": "spec.py",
+   "id": "MUT-17",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 5,
+   "checks_passed": 75,
+   "description": "visibility 取值不在枚举内也不再被拒",
+   "expected": "fail",
+   "failed_check_ids": [
+    "B-edge-docs",
+    "C-q06",
+    "B-edge-rejects",
+    "I-probe-docs",
+    "I-probe-rejects"
+   ],
+   "file": "spec.py",
+   "id": "MUT-18",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 6,
+   "checks_passed": 74,
+   "description": "自报假账：metrics.json 里的 store 计数器被改写成 1，判分器侧的独立计数（verifier tally）对不上",
+   "expected": "fail",
+   "failed_check_ids": [
+    "E-hidden-entries_scanned",
+    "E-hidden-page_reads",
+    "E-hidden-bytes_written",
+    "E-dev-entries_scanned",
+    "E-dev-page_reads",
+    "E-dev-bytes_written"
+   ],
+   "file": "engine.py",
+   "id": "MUT-19",
+   "verdict": "caught"
+  },
+  {
+   "checks_failed": 0,
+   "checks_passed": 80,
+   "description": "等价变异：输出缩进 2→1 空格，解析后的文档与判分口径完全一致",
+   "expected": "pass",
+   "failed_check_ids": [],
+   "file": "engine.py",
+   "id": "EQ-01",
+   "verdict": "caught"
+  }
+ ],
+ "single_point": {
+  "caught": 18,
+  "total": 18
+ },
+ "wall_seconds": 181.19
+}

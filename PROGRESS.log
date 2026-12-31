@@ -1,0 +1,14 @@
+2026-12-31 09:35 CST 接单参谋起 17043（B4 性能与容量工程·社交内容·困难，，jev_trial 自动派单，截止 2027-01-03 09:11 CST）；建目录 + BUILD_BRIEF.md
+2026-12-31 11:03 CST 参考解与预言机对拍通过：dev 40 / edge 16 / hidden 1260 个 timeline 文档 + rejects.csv 逐字节一致（先跑 solution，再 reference.run_oracle 比对）
+2026-12-31 11:04 CST 三套 spec/budgets.json 标定完成（dev 4k/1.2k/400KB/5s，edge 400/200/50KB/5s，hidden 120k/32k/6MB/15s/200MB），并写回 tools/gen_data.py 的 PARAMS；重生成与现有 fixtures 逐字节 diff 只差 budgets.json
+2026-12-31 11:05 CST 加故障注入契约：solution cli/engine 支持 FEED_CRASH_AFTER（os._exit 137），--resume 与一次跑完逐字节一致（dev/hidden 各验一次）
+2026-12-31 11:07 CST 写 harbor_task/tests/{test_outputs.py,test.sh}（80 条 CHECK / 9 组）、solution/solve.sh、environment/Dockerfile、task.toml、instruction.md
+2026-12-31 11:09 CST 判分器首跑：参考解 80/80 reward 1.0；legacy 起始工程 35/80 reward 0.0；空白 /app 0.0
+2026-12-31 11:12 CST 变异套件首跑 14/18：MUT-05/06/07/14 存活 → 修数据生成器（blocks/mutes 改为从真实关注边抽、hidden 请求加 limit=200、edge 加 created_at 恰等于 cutoff 的帖子）；MUT-06 改为改 serve 的 follow_ok；MUT-07 判为等价变异（EQ-02）
+2026-12-31 11:16 CST 重生成三套 fixtures（dev/hidden 的 blocks、mutes、requests、posts 变化），参考解在 hidden 产出 36,614 条（原 23,390），预算仍有余量；判分器复跑 80/80
+2026-12-31 11:17 CST 变异复跑 17/17 被杀 + 2 个等价变异（EQ-01 缩进、EQ-02 守卫）仍 80/80；静态审计 12/12
+2026-12-31 11:13 CST 启动盲测试做子代理（checks/trial_app，只见 instruction.md + environment/app），报告落 checks/runs/trial_20261231_r1/report.md
+2026-12-31 11:50 CST 加硬预算判定（堵 R1）：test_outputs.py 的 run_cli 加 meter 包装，判分器侧子类化 feed.storage.Store 独立累计 entries_scanned/page_reads/bytes_written 写进判分器自己的 tally.json（带 nonce），E-* 六条 CHECK 改成「判分器计数 <= 上限 且 metrics.json.store == 判分器计数」
+2026-12-31 11:52 CST 新增 MUT-19（把 metrics.json 的 store 计数器改写成 1）：加硬后 74/6 被杀（E-hidden/dev 的 entries_scanned/page_reads/bytes_written 六条全红）
+2026-12-31 11:58 CST verify all 复跑全绿：oracle 80/80 reward 1.0、empty 35/80 reward 0.0、determinism 3/3、mutants 18/18 + 等价 2/2；docs 数字校正（legacy 39,611,685 / 3,834 / 1,146 / 23.2 s；hidden 2,638,038 / 58,067 / 15,003 / 1.58 s / 45.1 MB；运行期探针 7 条）
+2026-12-31 11:59 CST 盲测试做子代理（11:13 起）仍在跑：11:38 写出 pipeline.py 712 行，11:55 快照判分 62/80（18 条未过）

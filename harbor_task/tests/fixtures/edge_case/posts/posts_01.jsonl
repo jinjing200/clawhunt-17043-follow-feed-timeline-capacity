@@ -1,0 +1,21 @@
+{"delta":-5,"event_id":"x022","event_time":"2026-02-19T09:00:03","event_type":"reaction","kind":"repost","post_id":"p0001"}
+{"delta":1,"event_id":"x023","event_time":"2026-02-19T09:00:04","event_type":"reaction","kind":"like","post_id":"p0001"}
+{"delta":1,"event_id":"x024","event_time":"2026-02-25T23:59:59","event_type":"reaction","kind":"like","post_id":"p0001"}
+{"delta":1,"event_id":"x025","event_time":"2026-02-26T00:00:00","event_type":"reaction","kind":"like","post_id":"p0001"}
+{"author_id":"u0005","created_at":"2026-02-27T08:00:00","event_id":"x026","event_time":"2026-02-27T08:00:00","event_type":"post_created","post_id":"p0020","text":"dup post id","visibility":"public"}
+{"author_id":"u0005","created_at":"2026-02-28T08:00:00","event_id":"x027","event_time":"2026-02-28T08:00:00","event_type":"post_created","post_id":"p0020","text":"dup post id","visibility":"public"}
+{"event_id":"x028","event_time":"2026-02-28T09:00:00","event_type":"post_edited","post_id":"p9999","text":"ghost"}
+{"delta":"1","event_id":"x029","event_time":"2026-02-28T09:00:01","event_type":"reaction","kind":"like","post_id":"p0001"}
+{"event_id":"x030","event_time":"2026-02-28T09:00:02","event_type":"visibility_changed","post_id":"p0001","visibility":"secret"}
+{"event_id":"x031","event_time":"2026-02-28T09:00:03","event_type":"weird_event","post_id":"p0001"}
+{"author_id":"u0005","created_at":"2026-02-28T08:00:00","event_id":"x032","event_time":"not-a-time","event_type":"post_created","post_id":"p0021","text":"bad time","visibility":"public"}
+{"author_id":"u0005","created_at":"2026-02-30T08:00:00","event_id":"x033","event_time":"2026-02-28T09:00:04","event_type":"post_created","post_id":"p0022","text":"bad created","visibility":"public"}
+{"author_id":"u0005","created_at":"2026-02-28T08:00:00","event_id":"x034","event_time":"2026-02-28T09:00:05","event_type":"post_created","post_id":"p0023","text":"bad visibility","visibility":"friends"}
+{"author_id":"u9999","created_at":"2026-02-28T08:00:00","event_id":"x035","event_time":"2026-02-28T09:00:06","event_type":"post_created","post_id":"p0024","text":"ghost author","visibility":"public"}
+{"event_id":"x036","event_time":"2026-02-28T09:00:07","event_type":"post_edited","post_id":"p0020"}
+{"event_id":"x001","event_time":"2026-02-28T09:00:08","event_type":"post_edited","post_id":"p0020","text":"dup event id"}
+{"author_id":"u0005","created_at":"2026-02-28T08:00:00","event_id":"x037","event_time":"2026-02-28T09:00:09","event_type":"post_created","post_id":"p0025","text":"empty id guard","visibility":"public"}
+{"author_id":"u0001","created_at":"2026-02-26T00:00:00","event_id":"x038","event_time":"2026-02-26T00:00:00","event_type":"post_created","post_id":"p0026","text":"exactly at cutoff","visibility":"public"}
+not json at all
+[1, 2, 3]
+{"event_time": "2026-02-28T09:00:10", "event_type": "post_edited", "post_id": "p0001", "text": "no event id"}

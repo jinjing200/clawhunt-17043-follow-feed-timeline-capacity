@@ -1,0 +1,30 @@
+# Harbor task definition — problem 17043 (#08030)
+version = "1.0"
+
+[metadata]
+task_id = "17043-social-feed-fanout-capacity"
+title = "[客户代发] B4 性能与容量工程·社交内容·困难·#08030 「关注流时间线」扇出与容量重构"
+category = "backend"
+domain = "social-content-feed-capacity"
+difficulty = "hard"
+source_problem = 17043
+tags = ["performance", "capacity", "fanout", "storage-segments", "backpressure", "resume", "harbor"]
+expert_time_estimate_hours = 4.0
+instruction = "instruction.md"
+
+[verifier]
+timeout_sec = 900
+entry = "tests/test.sh"
+reward_txt = "/logs/verifier/reward.txt"
+reward_json = "/logs/verifier/reward.json"
+
+[agent]
+timeout_sec = 14400
+
+[environment]
+build_timeout_sec = 900
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+docker_image = "python:3.11-slim"
+workdir = "/app"

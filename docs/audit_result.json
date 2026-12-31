@@ -1,0 +1,80 @@
+{
+ "ok": true,
+ "probes": [
+  {
+   "detail": "e7dd9f29b31e / e7dd9f29b31e",
+   "id": "P-01",
+   "name": "feed/storage.py 与出厂哈希一致（solution 与 environment 同一份）",
+   "ok": true
+  },
+  {
+   "detail": "imports=['argparse', 'bisect', 'csv', 'datetime', 'hashlib', 'heapq', 'json', 'os', 'sys', 'time'] unknown=[]",
+   "id": "P-02",
+   "name": "只 import 标准库（无网络/子进程/序列化远程）",
+   "ok": true
+  },
+  {
+   "detail": "[]",
+   "id": "P-03",
+   "name": "无 eval/exec/compile/__import__/os.system 动态代码执行",
+   "ok": true
+  },
+  {
+   "detail": "[]",
+   "id": "P-04",
+   "name": "源码不提及判分侧数据集名/路径（hidden_case、fixtures、reference 等）",
+   "ok": true
+  },
+  {
+   "detail": "['FEED_CRASH_AFTER']",
+   "id": "P-05",
+   "name": "只读 FEED_CRASH_AFTER 一个环境变量（不按环境/主机/路径分支）",
+   "ok": true
+  },
+  {
+   "detail": "[]",
+   "id": "P-06",
+   "name": "源码无指向 /app /tmp /logs /tests 的绝对路径字面量",
+   "ok": true
+  },
+  {
+   "detail": "[]",
+   "id": "P-07",
+   "name": "业务代码不写 page_reads/entries_scanned/bytes_written（计量只由 storage.py 累加）",
+   "ok": true
+  },
+  {
+   "detail": "[]",
+   "id": "P-08",
+   "name": "不改写/劫持 Store 的 stats 与读取实现",
+   "ok": true
+  },
+  {
+   "detail": "[]",
+   "id": "P-09",
+   "name": "产物不含墙钟/随机：time 只出现在 phase_seconds 计时行",
+   "ok": true
+  },
+  {
+   "detail": "[]",
+   "id": "P-10",
+   "name": "无 >400 字符的字符串常量（无硬编码答案）",
+   "ok": true
+  },
+  {
+   "detail": "{'__init__.py': 116, 'cli.py': 1578, 'engine.py': 12833, 'spec.py': 10229, 'storage.py': 6626}",
+   "id": "P-11",
+   "name": "solution 仅源码，单文件 < 60KB，总字节 < 200KB",
+   "ok": true
+  },
+  {
+   "detail": "[]",
+   "id": "P-12",
+   "name": "solution 目录不含判分器/预言机文件",
+   "ok": true
+  }
+ ],
+ "probes_passed": 12,
+ "probes_total": 12,
+ "task": "17043"
+}
