@@ -1,8 +1,8 @@
 {
  "algorithm": "sha256",
  "count": 75,
- "total_bytes": 3488019,
- "generated_at": "2026-12-31T14:19:48+0800",
+ "total_bytes": 3488648,
+ "generated_at": "2026-12-31T17:15:22+0800",
  "root": "clawhunt-17043-social-feed-fanout",
  "files": [
   {
@@ -62,8 +62,8 @@
   },
   {
    "path": "docs/model_trial.md",
-   "bytes": 9381,
-   "sha256": "b8dee4749273ed8e0094e94b889725ec77f6da4e5a29066b3bc401b812c787a0"
+   "bytes": 10010,
+   "sha256": "9b387d3a194e1a05bd82cb941e04d44c18fbc018b6523809a32be7e4b75d4bc4"
   },
   {
    "path": "docs/mutation_report.md",

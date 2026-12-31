@@ -6,8 +6,8 @@
   "algorithm": "sha256",
   "count": 75,
   "file": "meta-files.json",
-  "generated_at": "2026-12-31T14:19:48+0800",
-  "total_bytes": 3488019
+  "generated_at": "2026-12-31T17:15:22+0800",
+  "total_bytes": 3488648
  },
  "problem_id": 17043,
  "task_id": "#08030",
