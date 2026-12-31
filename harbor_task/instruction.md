@@ -58,6 +58,7 @@ python3 -m feed.cli run --input <dir> --out <dir> [--as-of YYYY-MM-DD] [--resume
 ```
 <out>/timelines/<request_id>.json   每个请求一个文档（requests.csv 里的每个 request_id）
 <out>/rejects.csv                   表头 source_file,row_no,event_id,event_type,reason_code,detail
+                                     （source_file 写相对输入目录的路径，如 posts/posts_01.jsonl）
 <out>/metrics.json                  {"store": {...计数器...}, "requests": N, "entries_served": N,
                                      "rejects": N, "limits": {... budgets.json 的 limits 原样...},
                                      "complete": true, ...}
@@ -100,8 +101,20 @@ timeline 文档（键名固定，`json.dump(..., ensure_ascii=False, sort_keys=T
 | `unknown_reaction_kind` | `kind` 不在 `like|comment|repost` |
 | `invalid_delta` | `reaction` 的 `delta` 不是整数（`"1"`、`true`、`1.5` 都算非法；缺省为 1） |
 
-- `event_id` 缺失/重复的判定先于其它字段；`detail` 列写触发字段名或取值（如 `event_id`、`json`、
-  `text`、上游 kind 原值），预言机会逐列比对。
+- `event_id` 缺失/重复的判定先于其它字段；`event_id`、`event_type` 两列写该行原文里的值（缺失或该行
+  解析不出对象就写空串），`reason_code` 与 `detail` 按下面的表逐字写，预言机会逐列比对。
+- `detail` 列取值（**逐字一致**，不加引号、不做 JSON 编码）：
+
+  | reason_code | detail 写什么 | 例 |
+  |---|---|---|
+  | `malformed_record` | 不是合法 JSON 写 `json`；是合法 JSON 但不是对象（数组/字符串/数字/`null`）写 `json_not_object` | `json`、`json_not_object` |
+  | `missing_field` | 缺的那个字段名 | `event_id`、`text` |
+  | `invalid_datetime` | 出错的时间字段名 | `event_time`、`created_at` |
+  | `unknown_event_type` / `unknown_visibility` / `unknown_reaction_kind` / `unknown_user` / `duplicate_event_id` / `duplicate_post_id` / `unknown_post` | 触发值原文（字符串去首尾空白） | `weird_event`、`friends`、`u9999`、`p0020` |
+  | `invalid_delta` | `delta` 的值转字符串：字符串原样（`"1"` → `1`）、`true` → `true`、数字原样（`1.5` → `1.5`）、`null` → 空串、对象/数组 → 空串 | `1`、`true`、`1.5` |
+
+- 字符串类字段（`event_id`、`event_time`、`event_type`、`post_id`、`author_id`、`created_at`、
+  `visibility`、`kind`）在判定与比较前一律去掉首尾空白；`detail` 里回写的是去空白后的值。
 - 判定顺序：`event_id` 缺失 → 重复 → `event_time`/`event_type`/`post_id` 缺失 → `event_time` 非法 →
   未知类型 → 类型专属校验（按上表自上而下）。
 - 被拒事件不产生任何状态变化。
@@ -110,6 +123,10 @@ timeline 文档（键名固定，`json.dump(..., ensure_ascii=False, sort_keys=T
 `cutoff = as_of 的次日 00:00:00`。所有状态（编辑过的正文、删除标记、可见性变更、反应计数）只累计
 `event_time < cutoff` 的事件，按 `(event_time, 入库序号)` 升序应用。因此同一条帖在不同 `as_of`
 下可以是不同正文/可见性/计数。
+
+`reactions` 的三个计数（`like` / `comment` / `repost`）都从 0 开始，按 `event_time < cutoff` 的 `reaction`
+事件累加 `delta`（缺省 1）之后**整体取非负**：先把该帖该 kind 的所有 delta 求和，再 `max(0, 和)`。
+不是每加一次就截断——例如先 `-5` 再 `+3`，结果是 `0`（和为 `-2`），不是 `3`。
 
 ### 4.3 可见性
 一个 `viewer` 在 `as_of` 当天的关注流 = 同时满足以下全部条件的帖子：
@@ -123,6 +140,10 @@ timeline 文档（键名固定，`json.dump(..., ensure_ascii=False, sort_keys=T
    （`unfollowed_at` 为空 或 `created_at < unfollowed_at`）。注意比较的是**帖子发布时间**，
    不是 as_of：关注只对其后才发的帖子生效，取关也不抹掉取关前已发的帖子。
    `followed_at` 必须 `< cutoff` 才算“当天已关注”。
+
+- **`status` 只在「作者」一侧生效**：`viewer` 自己是停用账号（`status != "active"`）照样能查，返回的集合
+  与 active 查询者同一套规则；反过来 viewer 看自己发的帖子时，作者就是本人，第 2 条仍然适用（停用账号
+  自己的帖子对自己也不可见）。
 
 `next_cursor` 的键、排序、分页都建立在这个可见集合之上。
 
@@ -145,7 +166,12 @@ timeline 文档（键名固定，`json.dump(..., ensure_ascii=False, sort_keys=T
 | `wall_clock_seconds` | 整次运行墙钟 | 判分器外部测量 |
 | `peak_rss_bytes` | 进程峰值常驻内存 | 判分器外部测量 |
 
-超出任何一项即判失败。`hidden` 集的 `max_limit`、`page_size_entries`、`celebrity_follower_threshold`
+超出任何一项即判失败。**三项 store 计数器必须是真实发生的读写**：判分器会在自己的进程里用
+`feed.storage.Store` 的包装类重新数一遍 `entries_scanned` / `page_reads` / `bytes_written`，
+并要求与 `metrics.json.store` 逐项相等；三项里有任何一项为 0（例如把全部状态留在内存里、
+不走 `Store` 落盘）按「未计量」判失败。帖子日志、收件箱段、检查点这些中间状态都要经 `Store` 读写。
+
+`hidden` 集的 `max_limit`、`page_size_entries`、`celebrity_follower_threshold`
 与 dev 不同，**不要把这个数据集上的常数写死**——从 `spec/fanout.json` 读。
 
 legacy 被点名的毛病（`feed/legacy.py` 的文档字符串里也有同样一份清单）：全部帖事件载入内存后逐请求

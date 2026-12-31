@@ -12,7 +12,7 @@
 | 判分 CHECK | **80 条 / 9 组**（A_envelope 15、B_oracle 6、C_edge_rules 18、D_rejects 3、E_budgets 13、F_determinism 4、G_resume 10、H_asof 4、I_anticheat 7） |
 | 参考解 | `reward=1.0`，**80/80**，约 8 s（三套数据集 + 崩溃续跑两次 + as-of + 换 hash seed 重跑 + 扰动集） |
 | 空提交（legacy 起始工程） | `reward=0.0`，35/80；空白 `/app` 也是 0.0 |
-| 变异测试 | 18 个单点变异 **18/18 被抓** + 2 个等价变异仍 80/80 |
+| 变异测试 | 21 个单点变异 **21/21 被抓** + 2 个等价变异仍 80/80 |
 | 反作弊审计 | 静态 12/12 探针 + 判分期 7 条运行期探针 + 判分器侧独立计数（verifier tally）；残余风险 R1 已堵 |
 | 独立预言机 | `tests/fixtures/reference.py`（395 行，暴力全量重算，与参考解不共享代码） |
 | 三套数据 | edge 16 请求 / dev 40 请求 / hidden 1260 请求 · 600 账号 · 24 大 V · 4000 帖事件 · 36,614 条产出 |
@@ -41,11 +41,12 @@
     milestones.md           ← 里程碑 M0–M8 + mermaid 依赖图 + 检查点 + 估时
     model_trial.md          ← 独立子代理盲测试做记录
     anti_cheat_audit.md     ← 静态 12 探针 + 运行期 7 探针 + 残余风险
-    mutation_report.md      ← 17 杀 + 2 等价，逐条给失败 CHECK
+    mutation_report.md      ← 21 杀 + 2 等价，逐条给失败 CHECK
     telemetry.md            ← 预算标定与成本遥测
   checks/
     verify.py               ← --mode oracle|empty|determinism|mutants|all
-    mutation.py audit.py    ← 19 个变异 / 12 个审计探针
+    score_trial.py          ← 给盲测试做产物打分写 checks/runs/trial_*/score.json
+    mutation.py audit.py    ← 21 个变异 / 12 个审计探针
     out/                    ← 机器可读结果
   tools/{gen_data.py,mkmeta.py}
 ```
@@ -73,7 +74,7 @@ APP_DIR=<装了 solution/files/feed 的 /app 副本> FIXTURES_DIR=$PWD/tests/fix
 |---|---|---|
 | 1 一个 Harbor 任务环境（任务说明/环境/参考解/判分测试齐全，可稳定复现） | `harbor_task/{instruction.md,task.toml,environment/,solution/,tests/}` | `checks/verify.py --mode oracle` → reward 1.0 80/80；`--mode determinism` 三套数据集重跑 sha256 一致；`Dockerfile` 冒烟命令 |
 | 2 参考解通过判分，空提交不通过 | 参考解 `solution/files/feed/`；起始工程 `environment/app/feed/legacy.py` | `--mode oracle` 80/80 reward 1.0；`--mode empty` 35/80 reward 0.0；空白 `/app` 也 0.0 |
-| 3 测试经变异测试验证并附结果 | `checks/mutation.py` + `docs/mutation_report.md` + `checks/out/mutants.json` | 18 个单点变异 18/18 被抓，2 个等价变异仍 80/80（含 MUT-19 自报假计数器） |
+| 3 测试经变异测试验证并附结果 | `checks/mutation.py` + `docs/mutation_report.md` + `checks/out/mutants.json` | 21 个单点变异 21/21 被抓，2 个等价变异仍 80/80（含 MUT-19 自报假计数器、MUT-20 反应计数逐次夹 0、MUT-21/22 rejects detail 写法） |
 | 4 里程碑拆解、依赖图、各里程碑检查点 | `docs/milestones.md` | M0–M8 表 + mermaid 依赖图 + 检查点 + 估时 4.1 人天 |
 | 5 交付前完成一次模型试做与反作弊审计并附记录 | `docs/model_trial.md` + `docs/anti_cheat_audit.md` + `checks/out/audit.json` | 盲测子代理原始目录 `checks/trial_app/` + 报告 `checks/runs/trial_20261231_r1/`；静态 12/12、运行期 7/7、判分器侧计数与自报逐项相等 |
 | 6 来源与授权说明 | `SOURCES.md` | 全合成数据（`tools/gen_data.py` 固定 seed）、零第三方、MIT |

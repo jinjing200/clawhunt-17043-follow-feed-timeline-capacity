@@ -3,4 +3,5 @@ __pycache__/
 .DS_Store
 checks/out/
 checks/runs/*/out_*/
-checks/trial_app/
+checks/trial_app*/
+checks/runs/

@@ -103,6 +103,18 @@ MUTANTS = [
      '        "store": store.stats(),',
      '        "store": dict(store.stats(), entries_scanned=1, page_reads=1, bytes_written=1),',
      "fail", "自报假账：metrics.json 里的 store 计数器被改写成 1，判分器侧的独立计数（verifier tally）对不上"),
+    ("MUT-20", "engine.py",
+     '        elif etype == "reaction":\n            kind, delta = payload\n            react[kind] += delta',
+     '        elif etype == "reaction":\n            kind, delta = payload\n            react[kind] = max(0, react[kind] + delta)',
+     "fail", "反应计数逐次夹 0（而不是先求和再 max(0, 和)）：先 -5 再 +3 的 repost 应得 0，逐次夹会得 3"),
+    ("MUT-21", "spec.py",
+     '                        rej("invalid_delta", _s(delta))',
+     '                        rej("invalid_delta", json.dumps(delta, ensure_ascii=False))',
+     "fail", "rejects.csv 的 detail 被 JSON 编码（\"1\" 写成 \"\\\"1\\\"\"）：与 r2 试做同一处错，detail 必须逐字一致"),
+    ("MUT-22", "spec.py",
+     '                    rejects.append([rel, str(row_no), "", "", "malformed_record", "json_not_object"])',
+     '                    rejects.append([rel, str(row_no), "", "", "malformed_record", "json"])',
+     "fail", "合法 JSON 但不是对象时 detail 写成 json（应 json_not_object）"),
     ("EQ-01", "engine.py",
      'def _dumps(obj):\n    return json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2) + "\\n"',
      'def _dumps(obj):\n    return json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=1) + "\\n"',
@@ -161,7 +173,8 @@ def run_all(mutants=None):
             caught = res["rc"] == 0 and res["failed"] == 0
         results.append({
             "id": mut[0], "file": mut[1], "description": mut[5], "expected": mut[4],
-            "verdict": "caught" if caught else "survived",
+            "verdict": (("caught" if caught else "survived") if mut[4] == "fail"
+                        else ("still_passing" if caught else "regressed")),
             "ok": bool(caught),
             "rc": res["rc"], "checks_total": res["total"], "checks_passed": res["passed"],
             "checks_failed": res["failed"], "failed_check_ids": res["failed_ids"][:8],

@@ -2,8 +2,8 @@
 """生成 17043 的 meta.json 与 meta-files.json（sha256 全量清单，纯标准库 py3.9）。
 
 用法：python3 tools/mkmeta.py [--check]
-排除：.git/、__pycache__/、*.pyc、meta.json、meta-files.json、checks/out/*.json、
-      docs/runs/、checks/runs/、checks/trial_app/（盲测试做现场）。
+排除：.git/、__pycache__/、*.pyc、meta.json、meta-files.json、PROGRESS.log、checks/out/*.json、
+      docs/runs/、checks/runs/、checks/trial_app*/（盲测试做现场）。
 """
 import hashlib
 import json
@@ -12,8 +12,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXCLUDE_NAMES = {"meta.json", "meta-files.json", ".DS_Store"}
-EXCLUDE_DIR_NAMES = {".git", "__pycache__", "trial_app"}
+EXCLUDE_NAMES = {"meta.json", "meta-files.json", ".DS_Store", "PROGRESS.log"}
+EXCLUDE_DIR_NAMES = {".git", "__pycache__", "trial_app", "trial_app_r2", "trial_app_r3"}
 EXCLUDE_PREFIXES = ("checks/out/", "docs/runs/", "checks/runs/")
 
 
@@ -28,7 +28,7 @@ def sha256_file(path):
 def walk_files():
     files = []
     for base, dirs, names in os.walk(ROOT):
-        dirs[:] = sorted(d for d in dirs if d not in EXCLUDE_DIR_NAMES)
+        dirs[:] = sorted(d for d in dirs if d not in EXCLUDE_DIR_NAMES and not d.startswith("trial_app"))
         for n in sorted(names):
             if n in EXCLUDE_NAMES or n.endswith(".pyc"):
                 continue

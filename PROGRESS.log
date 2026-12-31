@@ -12,3 +12,14 @@
 2026-12-31 11:52 CST 新增 MUT-19（把 metrics.json 的 store 计数器改写成 1）：加硬后 74/6 被杀（E-hidden/dev 的 entries_scanned/page_reads/bytes_written 六条全红）
 2026-12-31 11:58 CST verify all 复跑全绿：oracle 80/80 reward 1.0、empty 35/80 reward 0.0、determinism 3/3、mutants 18/18 + 等价 2/2；docs 数字校正（legacy 39,611,685 / 3,834 / 1,146 / 23.2 s；hidden 2,638,038 / 58,067 / 15,003 / 1.58 s / 45.1 MB；运行期探针 7 条）
 2026-12-31 11:59 CST 盲测试做子代理（11:13 起）仍在跑：11:38 写出 pipeline.py 712 行，11:55 快照判分 62/80（18 条未过）
+2026-12-31 12:26 CST verify all 复跑仍全绿（oracle 80/80、empty 35/80、determinism 3/3、mutants 18/18+2/2）；生成 meta.json / meta-files.json（74 文件 3,475,049 字节，74/74 一致），mkmeta 排除 trial_app_r2
+2026-12-31 12:28 CST 盲测 r1 正式复跑：62/80 reward 0.0（checks/runs/trial_20261231_r1/score.json）。三条根因全在题面：① reactions 净负输出 -5（应 max(0,和)=0）→ 15 条失败；② rejects source_file 写成 basename（v2 已补）；③ 状态留内存不走 Store、计数器全 0（v2 已补）
+2026-12-31 12:30 CST 题面 v3：§4.2 写明 reactions 三个计数从 0 起、先求和再 max(0,和)、不是逐次截断；新增 MUT-20（逐次夹 0）→ 76/4 被杀；mutants 重跑 19/19 + 2/2（等价变异 verdict 改标 still_passing）
+2026-12-31 12:36 CST 写 docs/model_trial.md（r1 记录 + 题面修订表），README/milestones/mutation_report 数字 18→19
+2026-12-31 13:07 CST 盲测 r2 正式复跑（v2 题面）：61/80 reward 0.0，19 条失败（B 4 / C 7 / E 4 / G 1 / H 1 / I 2）。三类根因：① reactions 非负规则（v3 已补，r2 跑的是 12:00 的 v2 快照）；② rejects detail 取值（invalid_delta 被 JSON 编码成 """1"""、json_not_object 写成 json）；③ hidden 里停用账号当 viewer 时大 V 拉模式被门挡住（r0121 33 条 vs 100 条、r0357 18 vs 20）。
+2026-12-31 13:12 CST 题面 v4：§4.1 补 detail 逐 reason_code 取值表（json/json_not_object、值不加引号转字符串、字符串字段去首尾空白）；13:15 题面 v5：§4.3 补「status 只在作者一侧生效，停用账号当 viewer 照样能查」
+2026-12-31 13:20 CST 验证（只给 r2 产物打两处补丁：reactions 钳制 + 去掉 viewer status 门）：dev/edge 与 hidden 1260/1260 个 timeline 逐字节等于预言机，entries_served 36614=预言机；hidden 预算仍超（entries_scanned 334,340>120,000、bytes 7.55MB>6MB、wall 163s>15s）→ 判定为 r2 自身设计撑不住预算（参考解 58,067 / 2.64MB / 1.58s，余量 2–9 倍），不是题面歧义
+2026-12-31 13:25 CST 新增变异 MUT-21（detail 被 JSON 编码）、MUT-22（json_not_object 写成 json），各 78/2 被杀；verify --mode mutants 21/21 + 2/2（205.67 s）
+2026-12-31 13:15 CST 启动盲测 r3 子代理（blind17043-r3，只给 v5 题面 + environment/app），工作目录 checks/trial_app_r3
+2026-12-31 14:18 CST meta 口径修正：PROGRESS.log 属工作流水、不进交付清单 → mkmeta 排除后重生成（74 文件 3,484,946 B），--check 74/74 mismatch=0 extra=0；README 陈旧数字修正（17 杀→21 杀）
+2026-12-31 14:19 CST 盲测 r3（13:15 启动，只给 v5 题面 + environment/app）64 分钟零落盘，判为停摆；另起 r4（checks/trial_app_r4，同 v5 题面，明确要求 10 分钟内先落盘、边写边自测），新增 checks/score_trial.py 统一打分写 checks/runs/trial_*/score.json

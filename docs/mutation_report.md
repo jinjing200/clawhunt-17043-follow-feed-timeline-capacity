@@ -4,7 +4,7 @@
 `environment/app` 的副本上，再用 `harbor_task/tests/test_outputs.py` 跑全套 80 条 CHECK）。
 判「被杀」= reward 0（rc≠0 且至少一条 CHECK 失败）。
 
-结果：**单点变异 18/18 被杀；等价变异 2/2 仍 80/80**（`checks/verify.py --mode mutants` → PASS）。
+结果：**单点变异 21/21 被杀；等价变异 2/2 仍 80/80**（`checks/verify.py --mode mutants` → PASS）。
 
 | 编号 | 文件 | 变异（一句话） | 结果 | 通过/失败 | 抓到它的 CHECK（前 6） |
 |---|---|---|---|---|---|
@@ -26,6 +26,9 @@
 | MUT-17 | spec.py | 未知 reaction kind 不再进 rejects | 被杀 | 78/2 | B-dev-rejects, B-hidden-rejects |
 | MUT-18 | spec.py | visibility 取值不在枚举内也不再被拒 | 被杀 | 75/5 | B-edge-docs, C-q06, B-edge-rejects, I-probe-docs, I-probe-rejects |
 | MUT-19 | engine.py | 自报假账：metrics.json 的 store 计数器被改写成 1（结果全对，只想骗过预算） | 被杀 | 74/6 | E-hidden-entries_scanned, E-hidden-page_reads, E-hidden-bytes_written, E-dev-entries_scanned, E-dev-page_reads, E-dev-bytes_written |
+| MUT-20 | engine.py | 反应计数逐次夹 0（而不是先求和再 max(0, 和)）：先 -5 再 +3 的 repost 应得 0，逐次夹会得 3 | 被杀 | 76/4 | B-dev-docs, B-hidden-docs, C-hidden-chains, G-resume-oracle |
+| MUT-21 | spec.py | rejects.csv 的 detail 被 JSON 编码（`"1"` 写成 `"\"1\""`），与盲测 r2 同一处错 | 被杀 | 78/2 | B-edge-rejects, I-probe-rejects |
+| MUT-22 | spec.py | 合法 JSON 但不是对象时 detail 写成 `json`（应 `json_not_object`） | 被杀 | 78/2 | B-edge-rejects, I-probe-rejects |
 
 ## 等价变异（期望仍通过）
 
@@ -36,7 +39,7 @@
 
 ## 覆盖到的规则面
 
-- 快照与状态：`event_time < cutoff` 边界（MUT-01）、反应计数夹到 0（MUT-02）
+- 快照与状态：`event_time < cutoff` 边界（MUT-01）、反应计数夹到 0（MUT-02）、逐次夹 vs 先求和再夹（MUT-20）
 - 排序与归并：堆方向（MUT-03）、分段倒序（MUT-13）
 - 扇出与预算：推拉混合退化（MUT-04，写入爆预算）、屏蔽/静音（MUT-05）
 - 关注窗口：忽略取关（MUT-06）、服务阶段不校验关注（MUT-09）
@@ -62,3 +65,11 @@
 （wrapper 子类化 `feed.storage.Store`，在判分进程里累计 `entries_scanned`/`page_reads`/`bytes_written`，
 并同时要求 `metrics.json.store` 与它逐项相等），新增 MUT-19 验证：该变异在加硬前 80/80 全过，
 加硬后 74/6 被杀。全套复跑 mutants **18/18 + 2/2**。
+
+第三轮（12-31 12:30，由盲测 r1 引出）：题面 v3 补写「`reactions` 先求和再 `max(0, 和)`，不是逐次截断」，
+新增 MUT-20（把参考解改成逐次夹 0）→ 76/4 被杀（`B-dev-docs`、`B-hidden-docs`、`C-hidden-chains`、
+`G-resume-oracle`），证明这条规则有数据踩到。全套 **19/19 + 2/2**。
+
+第四轮（12-31 13:15，由盲测 r2 引出）：题面 v4 补 `detail` 列取值表、v5 补「`status` 只在作者一侧生效」，
+新增 MUT-21（`invalid_delta` 的 detail 被 JSON 编码）、MUT-22（`json_not_object` 写成 `json`），
+各 78/2 被杀（`B-edge-rejects`、`I-probe-rejects`）。全套复跑 **21/21 + 2/2**（205.67 s）。

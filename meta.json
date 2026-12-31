@@ -1,0 +1,15 @@
+{
+ "category": "backend",
+ "clawhunt_title": "[客户代发] B4 性能与容量工程·社交内容·困难·#08030",
+ "difficulty": "hard",
+ "meta_files": {
+  "algorithm": "sha256",
+  "count": 75,
+  "file": "meta-files.json",
+  "generated_at": "2026-12-31T14:19:48+0800",
+  "total_bytes": 3488019
+ },
+ "problem_id": 17043,
+ "task_id": "#08030",
+ "topic": "B4 性能与容量工程 · 社交内容 · 困难 · 关注流时间线扇出与容量重构"
+}

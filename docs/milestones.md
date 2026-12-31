@@ -32,7 +32,7 @@ graph TD
 | M4 | 服务阶段：`as_of` 快照（`event_time < 次日 00:00:00`）、编辑/删除/可见性/反应、屏蔽/静音/停用、关注窗口、`(created_at, post_id)` 降序、开区间游标、limit 默认与上限 | 三套数据集 1316 个请求文档与预言机 **逐字节相等**；`rejects.csv` 逐行相等 | 0.8 人天 |
 | M5 | 预算标定 + 崩溃续跑 | `--as-of` 覆盖生效、非法日期退出码 2；`FEED_CRASH_AFTER=k` 退出 137，`--resume` 后与一次跑完逐字节一致 | 0.4 人天 |
 | M6 | 判分器 `tests/test_outputs.py`（80 条 CHECK / 9 组）+ `tests/test.sh` | oracle `reward=1.0` 80/80；legacy `reward=0.0` 35/80；空白 `/app` 也是 0.0 | 0.5 人天 |
-| M7 | 变异测试 + 静态反作弊审计 | 18 个单点变异 **18/18 被抓**，2 个等价变异仍 80/80；12 个审计探针 12/12 | 0.3 人天 |
+| M7 | 变异测试 + 静态反作弊审计 | 21 个单点变异 **21/21 被抓**，2 个等价变异仍 80/80；12 个审计探针 12/12 | 0.3 人天 |
 | M8 | 文档与交付正文 | 本文件 + `model_trial.md` + `anti_cheat_audit.md` + `mutation_report.md` + `telemetry.md` + `SOURCES.md` + `meta-files.json` 逐条一致 | 0.2 人天 |
 
 合计 ≈ 4.1 人天。
